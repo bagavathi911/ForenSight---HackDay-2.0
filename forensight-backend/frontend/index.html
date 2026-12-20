@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForenSight AI</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#1a1d24;--mu:#667085;--bd:#e3e6eb;--ac:#2f5bea;--ex:#d92d20;--ne:#dc6803;--po:#7a5af8;--un:#067647}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#181c25;--tx:#e8eaf0;--mu:#98a2b3;--bd:#2a2f3b;--ac:#6b8cff;--ex:#f97066;--ne:#fdb022;--po:#a48afb;--un:#47cd89}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+h1{font-size:18px;margin:0}h1 span{color:var(--ac)}nav{display:flex;gap:4px;flex:1}
+nav button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 12px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on,.btn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:1100px;margin:0 auto;padding:20px}
+#drop{border:2px dashed var(--bd);border-radius:12px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;background:var(--card);margin-bottom:20px}
+#drop.over{border-color:var(--ac);color:var(--ac)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:28px}.stat span{color:var(--mu);font-size:12px}
+.ev{cursor:pointer;padding:0;overflow:hidden}.ev img{width:100%;height:140px;object-fit:cover;display:block;background:var(--bd)}
+.ev div{padding:10px}.ev small{color:var(--mu);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--bd);color:var(--mu);border-radius:10px;min-height:140px}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid currentColor}
+.exact_duplicate,.Exact{color:var(--ex)}.near_duplicate,.Near{color:var(--ne)}.Potential{color:var(--po)}.unique,.No{color:var(--un)}
+h2{font-size:16px;margin:20px 0 10px}table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);font-size:13px}th{color:var(--mu);font-weight:600}
+.tw{overflow-x:auto}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+select,input[type=text]{padding:6px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+#modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px;z-index:10}
+#modal .box{background:var(--card);border-radius:14px;max-width:760px;width:100%;padding:20px;position:relative}
+#modal .x{position:absolute;right:12px;top:8px;font-size:22px;background:none;border:0;color:var(--tx);cursor:pointer}
+.mono{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all;color:var(--mu)}
+.thumbs{display:flex;gap:6px;margin-top:8px}.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:8px;display:none;z-index:20;max-width:90%}
+.note{color:var(--mu);font-size:12px}footer{text-align:center;padding:24px;color:var(--mu);font-size:12px}
+.case-layout{display:grid;grid-template-columns:240px 1fr;gap:14px;min-height:580px}
+.case-sidebar,.case-main{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.case-sidebar h3,.case-main h2{margin:4px 0 12px}
+.case-item,.folder-item{display:flex;align-items:center;gap:7px;width:100%;border:0;background:none;color:var(--tx);padding:7px;border-radius:7px;text-align:left;cursor:pointer}
+.case-item:hover,.folder-item:hover,.case-item.on{background:var(--bg)}
+.case-tools,.case-toolbar,.breadcrumbs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.case-toolbar{justify-content:space-between}
+.case-table{width:100%;border-collapse:collapse}
+.case-table th,.case-table td{padding:9px;border-bottom:1px solid var(--bd);text-align:left}
+.case-table tr:hover{background:var(--bg)}
+.case-table .check{width:34px}
+.case-table .name{cursor:pointer}
+.case-table .muted{color:var(--mu);font-size:12px}
+.case-table .actions{white-space:nowrap}
+.password-box{max-width:380px}
+.password-box input{width:100%;padding:9px;margin:8px 0 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}
+.danger{color:var(--ex)!important;border-color:var(--ex)!important}
+.case-empty{padding:40px;text-align:center;color:var(--mu)}
+.case-upload{display:none}
+.case-tabs{display:flex;gap:6px;border-bottom:1px solid var(--bd);margin-bottom:14px}
+.case-tabs button{border:0;border-bottom:2px solid transparent;background:none;color:var(--mu);padding:8px 12px;cursor:pointer;font:inherit}
+.case-tabs button.on{color:var(--ac);border-bottom-color:var(--ac)}
+.custody-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:16px}
+.custody-timeline{border-left:2px solid var(--bd);margin-left:8px;padding-left:22px}
+.custody-entry{position:relative;margin-bottom:16px;padding:12px;background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.custody-entry:before{content:"";position:absolute;left:-29px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--ac);border:2px solid var(--card)}
+.custody-entry .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mu)}
+.custody-entry pre{white-space:pre-wrap;word-break:break-word;margin:8px 0 0;font:12px/1.4 ui-monospace,monospace}
+.custody-integrity{padding:10px;border-radius:8px;background:var(--bg);margin-bottom:14px}
+@media(max-width:760px){.case-layout{grid-template-columns:1fr}.case-sidebar{max-height:260px;overflow:auto}}
+</style></head><body>
+<header><h1>ForenSight <span>AI</span></h1>
+<nav id="nav"><button data-v="dash">Dashboard</button><button data-v="cases">Cases</button><button data-v="ev">Evidence</button><button data-v="cl">Clusters</button><button data-v="sim">Similarities</button></nav>
+<div class="row" style="margin:0"><a class="btn" id="rep-json" href="#">JSON report</a>
+<a class="btn" id="rep-pdf" href="#">PDF report</a>
+<a class="btn" id="rep-csv" href="#">CSV evidence</a></div></header>
+<main>
+<input id="case-file" class="case-upload" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff,.gif,.mp4,.avi,.mov,.mkv,.pdf,.docx,.doc,.txt,.mp3,.wav,.aac,.flac,.zip,.rar,.7z,.xlsx,.xls,.csv">
+<div id="view"></div></main>
+<div id="modal"><div class="box"><button class="x" onclick="closeM()">×</button><div id="mbody"></div></div></div>
+<div id="toast"></div>
+<footer>Automated similarity results are preliminary indicators and require human verification. They do not prove origin, authenticity or tampering.</footer>
+<script>
+const API = window.FORENSIGHT_API || "";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cls = c => c.split(" ")[0];
+let view = "dash";
+let caseState = {
+  caseId:null, folderId:null, q:"", selected:new Set(), tree:null, cases:[],
+  tab:"files", custodyFilters:{ evidence_id:"", action_type:"", date_from:"", date_to:"" }
+};
+
+async function api(path, opts) {
+  let res, body;
+  try { res = await fetch(API + path, opts); body = await res.json(); }
+  catch { throw new Error("Cannot reach the backend at " + (API || location.origin)); }
+  if (!body.success) { const e = new Error(body.error?.message || "Request failed"); e.body = body; throw e; }
+  return body.data;
+}
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t.h); t.h = setTimeout(() => t.style.display = "none", 4500); }
+const badge = (label, c) => `<span class="badge ${esc(c)}">${esc(label)}</span>`;
+const img = id => `${API}/api/evidence/${esc(id)}/image`;
+const closeM = () => $("#modal").style.display = "none";
+const openM = h => { $("#mbody").innerHTML = h; $("#modal").style.display = "flex"; };
+$("#modal").onclick = e => { if (e.target.id === "modal") closeM(); };
+
+/* Upload */
+async function uploadCaseFiles(files) {
+  if (!files.length || !caseState.caseId) return;
+  const fd = new FormData();
+  files.forEach(f => fd.append("files", f));
+  if (caseState.folderId) fd.append("folder_id", caseState.folderId);
+  try {
+    const d = await api(`/api/cases/${caseState.caseId}/upload`, { method:"POST", body:fd });
+    toast(`${d.summary.accepted} file(s) uploaded.`);
+    await show("cases");
+  } catch (e) { toast(e.message); }
+  $("#case-file").value = "";
+}
+
+/* Case and folder file manager */
+function folderTreeHtml(nodes, depth = 0) {
+  return nodes.map(f => `<button class="folder-item" style="padding-left:${7 + depth * 14}px" onclick="openCaseFolder('${esc(f.id)}')">
+    <span>📁</span><span>${esc(f.name)}</span></button>${folderTreeHtml(f.subfolders || [], depth + 1)}`).join("");
+}
+function selectedList() {
+  return [...caseState.selected].map(x => {
+    const i = x.indexOf(":");
+    return { type: x.slice(0, i), id: x.slice(i + 1) };
+  });
+}
+function toggleCaseSelection(type, id, checked) {
+  const key = `${type}:${id}`;
+  checked ? caseState.selected.add(key) : caseState.selected.delete(key);
+}
+function findFolderPath(nodes, id, path = []) {
+  for (const f of nodes) {
+    if (f.id === id) return [...path, f];
+    const result = findFolderPath(f.subfolders || [], id, [...path, f]);
+    if (result) return result;
+  }
+  return null;
+}
+function breadcrumbsHtml() {
+  const path = caseState.folderId ? findFolderPath(caseState.tree?.folders || [], caseState.folderId) : null;
+  const parts = [`<button class="btn" onclick="openCaseFolder(null)">Root</button>`];
+  (path || []).forEach(f => parts.push(`<button class="btn" onclick="openCaseFolder('${esc(f.id)}')">${esc(f.name)}</button>`));
+  return parts.join("<span>›</span>");
+}
+async function openCase(id) {
+  caseState.caseId = id;
+  caseState.folderId = null;
+  caseState.selected.clear();
+  caseState.tab = "files";
+  await show("cases");
+}
+async function openCaseFolder(id) {
+  caseState.folderId = id;
+  caseState.selected.clear();
+  await show("cases");
+}
+function setCaseTab(tab) {
+  caseState.tab = tab;
+  show("cases");
+}
+function custodyFiltersHtml() {
+  const f = caseState.custodyFilters;
+  const actions = ["FILE_UPLOAD","FILE_VIEW","FILE_DOWNLOAD","FILE_RENAME","FILE_MOVE","FILE_DELETE","DUPLICATE_DETECTION","DUPLICATE_COMPARISON","REPORT_GENERATED"];
+  return `<div class="custody-filters">
+    <input id="custody-evidence" type="text" placeholder="Evidence ID or exact filename" value="${esc(f.evidence_id)}">
+    <select id="custody-action">${[["", "All actions"], ...actions.map(a => [a, a.replaceAll("_"," ")])].map(([v,l]) =>
+      `<option value="${esc(v)}" ${v === f.action_type ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>
+    <input id="custody-from" type="date" value="${esc(f.date_from)}" title="From date">
+    <input id="custody-to" type="date" value="${esc(f.date_to)}" title="To date">
+    <button class="btn pri" onclick="applyCustodyFilters()">Apply filters</button></div>`;
+}
+function applyCustodyFilters() {
+  caseState.custodyFilters = {
+    evidence_id: $("#custody-evidence")?.value.trim() || "",
+    action_type: $("#custody-action")?.value || "",
+    date_from: $("#custody-from")?.value || "",
+    date_to: $("#custody-to")?.value || ""
+  };
+  show("cases");
+}
+async function chainOfCustody() {
+  const password = await adminPassword("View chain of custody");
+  const f = caseState.custodyFilters;
+  const params = new URLSearchParams();
+  ["evidence_id","action_type","date_from","date_to"].forEach(k => {
+    if (f[k]) params.set(k, f[k]);
+  });
+  const d = await api(`/api/cases/${caseState.caseId}/custody?${params}`, {
+    headers: {"X-Admin-Password": password}
+  });
+  const integrity = d.integrity.valid
+    ? `Integrity valid · ${d.integrity.entries_checked} entries checked`
+    : `Integrity invalid · first broken entry ${esc(d.integrity.first_broken_id || "")}`;
+  const entries = d.items.map(a => `<article class="custody-entry">
+    <div class="meta"><b>${esc(a.action_type.replaceAll("_"," "))}</b><span>${new Date(a.occurred_at).toLocaleString()}</span></div>
+    <div class="note">Activity ${esc(a.activity_id)} · User ${esc(a.user_identity)}</div>
+    ${a.evidence_id ? `<div class="note">Evidence ${esc(a.evidence_id)}</div>` : ""}
+    ${a.original_value !== null || a.new_value !== null ? `<div class="note">Original: ${esc(a.original_value ?? "-")} → New: ${esc(a.new_value ?? "-")}</div>` : ""}
+    <pre>${esc(JSON.stringify(a.details, null, 2))}</pre>
+    <div class="mono">Entry hash: ${esc(a.entry_hash)}</div></article>`).join("");
+  return `<h2>Chain of Custody</h2>
+    <div class="custody-integrity ${d.integrity.valid ? "" : "danger"}">${esc(integrity)}</div>
+    ${custodyFiltersHtml()}<div class="custody-timeline">${entries || `<p class="note">No custody activities match these filters.</p>`}</div>`;
+}
+async function createCase() {
+  const name = prompt("Case name:");
+  if (!name) return;
+  try {
+    const c = await api("/api/cases", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({name}) });
+    toast("Case created.");
+    await openCase(c.id);
+  } catch (e) { toast(e.message); }
+}
+async function createFolder() {
+  if (!caseState.caseId) return;
+  const name = prompt("Folder name:");
+  if (!name) return;
+  try {
+    await api(`/api/cases/${caseState.caseId}/folders`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name, parent_id:caseState.folderId})
+    });
+    toast("Folder created.");
+    await show("cases");
+  } catch (e) { toast(e.message); }
+}
+function chooseCaseFiles() { $("#case-file").click(); }
+$("#case-file").onchange = () => uploadCaseFiles([...$("#case-file").files]);
+function adminPassword(action) {
+  return new Promise((resolve, reject) => {
+    openM(`<div class="password-box"><h3>Administrator password</h3>
+      <p class="note">${esc(action)} requires administrator authorization.</p>
+      <input id="admin-password" type="password" autocomplete="current-password" placeholder="Password">
+      <div class="row"><button class="btn pri" onclick="submitAdminPassword()">Authorize</button>
+      <button class="btn" onclick="cancelAdminPassword()">Cancel</button></div></div>`);
+    window._adminResolve = resolve;
+    window._adminReject = reject;
+  });
+}
+function submitAdminPassword() {
+  const password = $("#admin-password")?.value || "";
+  closeM();
+  window._adminResolve(password);
+}
+function cancelAdminPassword() {
+  closeM();
+  window._adminReject(new Error("Operation cancelled."));
+}
+async function protectedJson(path, method, body, action) {
+  const password = await adminPassword(action);
+  return api(path, {
+    method, headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({...body, password})
+  });
+}
+async function renameSelected() {
+  const selected = selectedList();
+  if (selected.length !== 1) { toast("Select exactly one item to rename."); return; }
+  const item = selected[0];
+  const name = prompt("New name:");
+  if (!name) return;
+  try {
+    if (item.type === "file") {
+      await protectedJson(`/api/cases/${caseState.caseId}/files/${item.id}`, "PATCH", {name}, "Rename file");
+    } else {
+      await protectedJson(`/api/cases/${caseState.caseId}/folders/${item.id}`, "PATCH", {name}, "Rename folder");
+    }
+    toast("Renamed.");
+    await show("cases");
+  } catch (e) { toast(e.message); }
+}
+async function renameCase() {
+  if (!caseState.caseId) return;
+  const name = prompt("New case name:");
+  if (!name) return;
+  try {
+    await protectedJson(`/api/cases/${caseState.caseId}`, "PATCH", {name}, "Rename case");
+    toast("Case renamed.");
+    await show("cases");
+  } catch (e) { toast(e.message); }
+}
+async function openMoveModal() {
+  const selected = selectedList();
+  if (!selected.length) { toast("Select files or folders to move."); return; }
+  const folders = [];
+  const flatten = (nodes, depth = 0) => nodes.forEach(f => {
+    folders.push({id:f.id,name:"— ".repeat(depth)+f.name});
+    flatten(f.subfolders || [], depth + 1);
+  });
+  flatten(caseState.tree?.folders || []);
+  openM(`<h3>Move selected items</h3><p class="note">Choose a destination folder.</p>
+    <select id="move-destination" style="width:100%;margin:8px 0 14px">
+    <option value="">Case root</option>${folders.map(f => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("")}
+    </select><div class="row"><button class="btn pri" onclick="confirmMove()">Move</button><button class="btn" onclick="closeM()">Cancel</button></div>`);
+}
+async function confirmMove() {
+  const selected = selectedList();
+  const destination = $("#move-destination")?.value || null;
+  const evidence_ids = selected.filter(x => x.type === "file").map(x => x.id);
+  const folder_ids = selected.filter(x => x.type === "folder").map(x => x.id);
+  try {
+    await protectedJson(`/api/cases/${caseState.caseId}/bulk`, "POST",
+      {action:"move", evidence_ids, folder_ids, destination_folder_id:destination}, "Move selected items");
+    closeM();
+    toast("Items moved.");
+    await show("cases");
+  } catch (e) { toast(e.message); }
+}
+async function deleteSelected() {
+  const selected = selectedList();
+  if (!selected.length) { toast("Select files or folders to delete."); return; }
+  let fileCount = selected.filter(x => x.type === "file").length;
+  let folderCount = 0;
+  let subfolderCount = 0;
+  try {
+    for (const item of selected.filter(x => x.type === "folder")) {
+      const impact = await api(`/api/cases/${caseState.caseId}/folders/${item.id}/impact`);
+      fileCount += impact.file_count;
+      subfolderCount += impact.subfolder_count;
+      folderCount += impact.folder_count;
+    }
+  } catch (e) { toast(e.message); return; }
+  if (!confirm(`Delete ${fileCount} file(s), ${folderCount} folder(s) (${subfolderCount} subfolder(s))?`)) return;
+  const evidence_ids = selected.filter(x => x.type === "file").map(x => x.id);
+  const folder_ids = selected.filter(x => x.type === "folder").map(x => x.id);
+  try {
+    await protectedJson(`/api/cases/${caseState.caseId}/bulk`, "POST",
+      {action:"delete", evidence_ids, folder_ids}, "Delete selected items");
+    toast("Items deleted.");
+    await show("cases");
+  } catch (e) { toast(e.message); }
+}
+async function deleteCase() {
+  if (!caseState.caseId) return;
+  try {
+    const impact = await api(`/api/cases/${caseState.caseId}/impact`);
+    if (!confirm(`Delete this case and ${impact.file_count} file(s), ${impact.folder_count} folder(s)?`)) return;
+    await protectedJson(`/api/cases/${caseState.caseId}`, "DELETE", {}, "Delete case");
+    toast("Case deleted.");
+    caseState.caseId = null;
+    caseState.folderId = null;
+    await show("cases");
+  } catch (e) { toast(e.message); }
+}
+async function caseSearch() {
+  caseState.q = $("#case-search")?.value || "";
+  await show("cases");
+}
+function caseFolderRows(folders) {
+  return folders.map(f => `<tr><td class="check"><input type="checkbox" onchange="toggleCaseSelection('folder','${esc(f.id)}',this.checked)"></td>
+    <td class="name" onclick="openCaseFolder('${esc(f.id)}')">📁 ${esc(f.name)}</td><td class="muted">Folder</td><td>—</td>
+    <td class="actions"><button class="btn" onclick="openCaseFolder('${esc(f.id)}')">Open</button>
+    <button class="btn danger" onclick="deleteFolder('${esc(f.id)}')">Delete</button></td></tr>`).join("");
+}
+function caseFileRows(files) {
+  return files.map(f => `<tr><td class="check"><input type="checkbox" onchange="toggleCaseSelection('file','${esc(f.id)}',this.checked)"></td>
+    <td class="name" onclick="evDetail('${esc(f.id)}')">${f.category === "image" ? `<img src="${img(f.id)}" width="32" height="32" style="object-fit:cover;border-radius:4px">` : "📄"} ${esc(f.original_filename)}</td>
+    <td class="muted">${esc(f.file_format)}</td><td>${(f.file_size / 1024).toFixed(1)} KB</td>
+    <td class="actions"><button class="btn" onclick="evDetail('${esc(f.id)}')">Preview</button>
+    <button class="btn danger" onclick="deleteFile('${esc(f.id)}')">Delete</button></td></tr>`).join("");
+}
+async function deleteFile(id) {
+  if (!confirm("Delete this file?")) return;
+  try {
+    await protectedJson(`/api/cases/${caseState.caseId}/files/${id}`, "DELETE", {}, "Delete file");
+    toast("File deleted.");
+    await show("cases");
+  } catch (e) { toast(e.message); }
+}
+async function deleteFolder(id) {
+  try {
+    const impact = await api(`/api/cases/${caseState.caseId}/folders/${id}/impact`);
+    if (!confirm(`Delete ${impact.file_count} file(s) and ${impact.subfolder_count} subfolder(s)?`)) return;
+    await protectedJson(`/api/cases/${caseState.caseId}/folders/${id}`, "DELETE", {}, "Delete folder");
+    toast("Folder deleted.");
+    await show("cases");
+  } catch (e) { toast(e.message); }
+}
+async function cases() {
+  const allCases = await api("/api/cases");
+  caseState.cases = allCases.items;
+  if (!caseState.caseId && allCases.items.length) caseState.caseId = allCases.items[0].id;
+  if (!caseState.caseId) return `<div class="case-layout"><div class="case-sidebar"><h3>Cases</h3>
+    <button class="btn pri" onclick="createCase()">+ Create Case</button></div><div class="case-main case-empty">Create a case to begin.</div></div>`;
+  const tree = await api(`/api/cases/${caseState.caseId}/tree`);
+  caseState.tree = tree;
+  const contents = await api(`/api/cases/${caseState.caseId}/contents?folder_id=${caseState.folderId || ""}&q=${encodeURIComponent(caseState.q)}`);
+  const sidebarCases = allCases.items.map(c => `<button class="case-item ${c.id === caseState.caseId ? "on" : ""}" onclick="openCase('${esc(c.id)}')">📂 ${esc(c.name)} <small>${c.file_count} files</small></button>`).join("");
+  const rows = caseFolderRows(contents.folders) + caseFileRows(contents.files);
+  return `<div class="case-layout"><aside class="case-sidebar"><h3>Cases</h3>
+    <div class="case-tools"><button class="btn pri" onclick="createCase()">+ Case</button><button class="btn" onclick="renameCase()">Rename</button><button class="btn danger" onclick="deleteCase()">Delete</button></div>
+    ${sidebarCases}<h3>Folders</h3>${folderTreeHtml(tree.folders)}</aside>
+    <section class="case-main"><div class="case-toolbar"><div><h2>${esc(tree.name)}</h2><div class="breadcrumbs">${breadcrumbsHtml()}</div></div>
+      <div class="case-tools"><button class="btn pri" onclick="createFolder()">+ Create Folder</button><button class="btn" onclick="chooseCaseFiles()">Upload Files</button>
+      <button class="btn" onclick="renameSelected()">Rename</button><button class="btn" onclick="openMoveModal()">Move</button><button class="btn danger" onclick="deleteSelected()">Delete</button></div></div>
+      <div class="case-tabs"><button class="${caseState.tab === "files" ? "on" : ""}" onclick="setCaseTab('files')">Files</button>
+      <button class="${caseState.tab === "custody" ? "on" : ""}" onclick="setCaseTab('custody')">Chain of Custody</button></div>
+      ${caseState.tab === "custody" ? await chainOfCustody() : `
+      <div class="row"><input id="case-search" type="text" placeholder="Search files and folders" value="${esc(caseState.q)}" onchange="caseSearch()">
+      <span class="note">${contents.folder_count} folder(s), ${contents.file_count} file(s)</span></div>
+      <div class="tw"><table class="case-table"><thead><tr><th class="check"></th><th>Name</th><th>Type</th><th>Size</th><th>Actions</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="5" class="case-empty">This folder is empty.</td></tr>`}</tbody></table></div>`}
+      </section></div>`;
+}
+async function dash() {
+  const d = await api("/api/dashboard/stats");
+  const st = [["Total files", d.total_evidence], ["Unique", d.unique_evidence_count], ["Exact duplicates", d.exact_duplicate_count],
+    ["Near duplicates", d.near_duplicate_count], ["Similarity groups", d.similarity_group_count]];
+  return `<div class="stats">${st.map(([l, v]) => `<div class="card stat"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+  <h2>Recent uploads</h2>${evGrid(d.recent_uploads)}
+  <p class="note">Rule: mean pHash/dHash Hamming distance ≤ ${d.thresholds.near_duplicate_max_mean_distance} → Near Duplicate, ≤ ${d.thresholds.potential_match_max_mean_distance} → Potential Match. Total = unique + exact + near.</p>`;
+}
+function evGrid(items) {
+  if (!items.length) return `<p class="note">No evidence yet. Upload some images above.</p>`;
+  return `<div class="grid">${items.map(e => `<div class="card ev" onclick="evDetail('${esc(e.id)}')">${e.category === "image" ? `<img loading="lazy" src="${img(e.id)}" alt="">` : `<div class="file-preview">${esc(e.file_format)}</div>`}
+  <div><b>${esc(e.original_filename)}</b><small>${esc(e.file_format)} · ${e.width}×${e.height}</small>${badge(e.duplicate_status_label, e.duplicate_status)}</div></div>`).join("")}</div>`;
+}
+async function evList() {
+  const q = $("#q")?.value || "", s = $("#st")?.value || "";
+  const d = await api(`/api/evidence?limit=200&q=${encodeURIComponent(q)}&status=${s}`);
+  return `<div class="row"><input type="text" id="q" placeholder="Search filename" value="${esc(q)}" onchange="show('ev')">
+  <select id="st" onchange="show('ev')">${[["", "All statuses"], ["unique", "Unique"], ["exact_duplicate", "Exact duplicate"], ["near_duplicate", "Near duplicate"]]
+    .map(([v, l]) => `<option value="${v}" ${v === s ? "selected" : ""}>${l}</option>`).join("")}</select><span class="note">${d.total} file(s)</span></div>${evGrid(d.items)}`;
+}
+async function evDetail(id) {
+  const e = await api("/api/evidence/" + id);
+  const preview = e.category === "image" ? `<img src="${img(id)}" style="max-width:280px;max-height:280px;border-radius:10px">`
+    : `<div class="file-preview" style="width:280px;height:180px"><b>${esc(e.file_format)}</b><a href="${API}/api/evidence/${esc(id)}/image" download>Download file</a></div>`;
+  openM(`<div style="display:flex;gap:16px;flex-wrap:wrap">${preview}
+  <div style="flex:1;min-width:220px"><h3 style="margin-top:0">${esc(e.original_filename)}</h3>${badge(e.duplicate_status_label, e.duplicate_status)}
+  <p>${esc(e.file_format)} · ${e.width}×${e.height} · ${(e.file_size / 1024).toFixed(1)} KB<br>Uploaded ${new Date(e.uploaded_at).toLocaleString()}</p>
+  <div class="mono">ID: ${esc(e.id)}<br>SHA-256: ${esc(e.sha256)}<br>pHash: ${esc(e.phash)}<br>dHash: ${esc(e.dhash)}</div>
+  ${e.cluster_id ? `<p><a href="#" onclick="clDetail('${esc(e.cluster_id)}');return false">View cluster →</a></p>` : ""}
+  <button class="btn" style="color:var(--ex);border-color:var(--ex)" onclick="deleteEvidence('${esc(e.id)}')">Delete file</button></div></div>
+  <h2>Related evidence (${e.related_evidence.length})</h2>
+  ${e.related_evidence.length ? `<div class="tw"><table><tr><th></th><th>File</th><th>Class</th><th>Score</th><th>pHash</th><th>dHash</th></tr>${e.related_evidence.map(r =>
+    `<tr style="cursor:pointer" onclick="evDetail('${esc(r.evidence_id)}')"><td><img src="${img(r.evidence_id)}" width="40" height="40" style="object-fit:cover;border-radius:4px"></td>
+    <td>${esc(r.original_filename)}</td><td>${badge(r.classification, cls(r.classification))}</td><td>${r.similarity_score}</td><td>${r.phash_distance}</td><td>${r.dhash_distance}</td></tr>`).join("")}</table></div>`
+    : `<p class="note">No related evidence found.</p>`}
+  <p class="note">Score is a heuristic (0–100), not a probability.</p>`);
+}
+async function deleteEvidence(id) {
+  if (!confirm("Delete this evidence file? This cannot be undone.")) return;
+  try {
+    await protectedJson("/api/evidence/" + id, "DELETE", {}, "Delete file");
+    closeM();
+    toast("Evidence deleted.");
+    show(view);
+  } catch (e) {
+    toast(e.message);
+  }
+}
+async function clusters() {
+  const d = await api("/api/clusters");
+  if (!d.items.length) return `<p class="note">No similarity groups yet.</p>`;
+  return `<div class="grid">${d.items.map(c => `<div class="card" style="cursor:pointer" onclick="clDetail('${esc(c.id)}')">
+  <b>${esc(c.cluster_name)}</b> <span class="note">${c.size} files</span><br>${badge(c.cluster_type === "exact_duplicates" ? "Exact copies" : "Near duplicates", c.cluster_type === "exact_duplicates" ? "Exact" : "Near")}
+  <div class="thumbs">${c.members.slice(0, 5).map(m => m.category === "image" ? `<img src="${img(m.evidence_id)}" alt="">` : `<span class="file-preview" style="width:56px;height:56px;min-height:56px">${esc(m.file_format)}</span>`).join("")}</div></div>`).join("")}</div>`;
+}
+async function clDetail(id) {
+  const c = await api("/api/clusters/" + id);
+  openM(`<h3 style="margin-top:0">${esc(c.cluster_name)} <span class="note">${c.size} files · ${c.distinct_sha256_count} distinct SHA-256</span></h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">${c.members.map(m => `<div style="cursor:pointer" onclick="evDetail('${esc(m.evidence_id)}')">
+  ${m.category === "image" ? `<img src="${img(m.evidence_id)}" style="width:100%;height:90px;object-fit:cover;border-radius:8px">` : `<div class="file-preview" style="height:90px">${esc(m.file_format)}</div>`}<small>${esc(m.original_filename)}</small></div>`).join("")}</div>
+  <h2>Pairwise relationships</h2><div class="tw"><table><tr><th>A</th><th>B</th><th>Class</th><th>Score</th></tr>${c.relationships.map(r =>
+  `<tr><td>${esc(r.filename_1)}</td><td>${esc(r.filename_2)}</td><td>${badge(r.classification, cls(r.classification))}</td><td>${r.similarity_score}</td></tr>`).join("")}</table></div>
+  <p class="note">${esc(c.note)}</p>`);
+}
+async function sims() {
+  const c = $("#sc")?.value || "", nm = $("#nm")?.checked;
+  const d = await api(`/api/similarities?limit=200&classification=${encodeURIComponent(c)}&include_no_match=${nm ? "true" : "false"}`);
+  return `<div class="row"><select id="sc" onchange="show('sim')">${["", "Exact Duplicate", "Near Duplicate", "Potential Match", "No Match"]
+    .map(v => `<option value="${v}" ${v === c ? "selected" : ""}>${v || "All (except No Match)"}</option>`).join("")}</select>
+  <label><input type="checkbox" id="nm" ${nm ? "checked" : ""} onchange="show('sim')"> include No Match</label><span class="note">${d.total} comparison(s)</span></div>
+  <div class="tw"><table><tr><th>File 1</th><th>File 2</th><th>SHA-256 match</th><th>pHash</th><th>dHash</th><th>Score</th><th>Classification</th></tr>${d.items.map(r =>
+  `<tr><td>${esc(r.filename_1)}</td><td>${esc(r.filename_2)}</td><td>${r.sha256_match ? "Yes" : "No"}</td><td>${r.phash_distance}</td><td>${r.dhash_distance}</td><td>${r.similarity_score}</td>
+  <td>${badge(r.classification, cls(r.classification))}</td></tr>`).join("") || `<tr><td colspan="7" class="note">Nothing to show.</td></tr>`}</table></div>
+  <p class="note">${esc(d.note)}</p>`;
+}
+const views = { dash, cases, ev: evList, cl: clusters, sim: sims };
+async function show(v) {
+  view = v;
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  try { $("#view").innerHTML = await views[v](); } catch (e) { $("#view").innerHTML = `<div class="card">⚠ ${esc(e.message)}</div>`; }
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.v));
+$("#rep-json").href = API + "/api/reports/export?download=true&include_no_match=false&format=json";
+$("#rep-pdf").href = API + "/api/reports/export?download=true&include_no_match=false&format=pdf";
+$("#rep-csv").href = API + "/api/reports/export?download=true&include_no_match=false&format=csv";
+show("dash");
+</script></body></html>

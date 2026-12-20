@@ -1,0 +1,2 @@
+CASE FS-3091 | ANALYST NOTE
+Video, audio, and property records were received as separate exhibits. Correlation is pending; no conclusion is drawn.

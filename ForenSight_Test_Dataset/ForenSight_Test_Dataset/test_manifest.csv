@@ -1,0 +1,31 @@
+file_id,filename,category,format,expected_classification,similarity_group,original_filename,modification_type,expected_sha256_relationship,sha256
+I101,Images/IMG_G1_original.png,Images,PNG,UNIQUE,IMG-G1,,original,independent original,90d3e7ec0f2ed189f40a71bb2d77c5d1d0eeba53d87aff7793bdb21851687096
+I102,Images/IMG_G1_exact1.png,Images,PNG,EXACT_DUPLICATE,IMG-G1,IMG_G1_original.png,byte-for-byte copy,SHA-256 identical to original,90d3e7ec0f2ed189f40a71bb2d77c5d1d0eeba53d87aff7793bdb21851687096
+I103,Images/IMG_G1_exact2.png,Images,PNG,EXACT_DUPLICATE,IMG-G1,IMG_G1_original.png,byte-for-byte copy,SHA-256 identical to original,90d3e7ec0f2ed189f40a71bb2d77c5d1d0eeba53d87aff7793bdb21851687096
+I104,Images/IMG_G1_resized.bmp,Images,BMP,NEAR_DUPLICATE,IMG-G1,IMG_G1_original.png,resized and JPEG compressed,SHA-256 differs from original,e72b8df738ee3ca05019ad8f2e9f25be44904327ad014214d0d9a84973ce0d91
+I105,Images/IMG_G1_adjusted.webp,Images,WEBP,NEAR_DUPLICATE,IMG-G1,IMG_G1_original.png,"slight crop, brightness adjustment, WEBP compression",SHA-256 differs from original,41ecabca7c059466f56f682619e959dc7e6592f8b70a63112133097b1142fd78
+I201,Images/IMG_G2_original.png,Images,PNG,UNIQUE,IMG-G2,,original,independent original,166c569bf1b42bf0af99c83b9ef2a0c44dca352f23600d06cd7766784d1a2217
+I202,Images/IMG_G2_exact1.png,Images,PNG,EXACT_DUPLICATE,IMG-G2,IMG_G2_original.png,byte-for-byte copy,SHA-256 identical to original,166c569bf1b42bf0af99c83b9ef2a0c44dca352f23600d06cd7766784d1a2217
+I203,Images/IMG_G2_exact2.png,Images,PNG,EXACT_DUPLICATE,IMG-G2,IMG_G2_original.png,byte-for-byte copy,SHA-256 identical to original,166c569bf1b42bf0af99c83b9ef2a0c44dca352f23600d06cd7766784d1a2217
+I204,Images/IMG_G2_resized.jpeg,Images,JPEG,NEAR_DUPLICATE,IMG-G2,IMG_G2_original.png,resized and JPEG compressed,SHA-256 differs from original,956788169bb6fe6884f2eb8f21e0495a945d6df4f4cc6b8bc64ae52588dd210e
+I205,Images/IMG_G2_adjusted.webp,Images,WEBP,NEAR_DUPLICATE,IMG-G2,IMG_G2_original.png,"slight crop, brightness adjustment, WEBP compression",SHA-256 differs from original,293f39bf3fb95300d2ae447bdc4e1139b7fb8cd8e09fcae63fffb38ec69057c6
+V301,Videos/VID_G3_original.mp4,Videos,MP4,UNIQUE,VID-G3,,original,independent original,5dd68e87be75837a7dad36177642d985df0b1d5e8255b35204cc9e90afc2a8d1
+V302,Videos/VID_G3_exact_copy.mkv,Videos,MKV,EXACT_DUPLICATE,VID-G3,VID_G3_original.mp4,byte-for-byte copy,SHA-256 identical to original,5dd68e87be75837a7dad36177642d985df0b1d5e8255b35204cc9e90afc2a8d1
+V303,Videos/VID_G3_near3.avi,Videos,AVI,NEAR_DUPLICATE,VID-G3,VID_G3_original.mp4,re-encoded; 320x240 resolution,SHA-256 differs from original,c6e35bf1755a78a085a512981fb95e6598e9c05049b1bbff579de0c9f650f923
+V304,Videos/VID_G3_near4.mov,Videos,MOV,NEAR_DUPLICATE,VID-G3,VID_G3_original.mp4,re-encoded; 240x180 resolution,SHA-256 differs from original,5545645e5c26198b83248c2ae56526f5a89113a9cb5826789cc53dd7615c497d
+V305,Videos/VID_G3_near5.mp4,Videos,MP4,NEAR_DUPLICATE,VID-G3,VID_G3_original.mp4,re-encoded; 480x360 resolution,SHA-256 differs from original,db8bd7fa19f35c27c6e84780ab1dafefafddd58eee653aee65dfce61321c1d7c
+D401,Documents/DOC_G4_original.docx,Documents,DOCX,UNIQUE,DOC-G4,,original,independent original,a9740a1f4310a34aa933ede2f5a5c28015f7154e39dbe4642018b322f55170cb
+D402,Documents/DOC_G4_exact.docx,Documents,DOCX,EXACT_DUPLICATE,DOC-G4,DOC_G4_original.docx,byte-for-byte copy,SHA-256 identical to original,a9740a1f4310a34aa933ede2f5a5c28015f7154e39dbe4642018b322f55170cb
+D403,Documents/DOC_G4_exact2.pdf,Documents,PDF,NEAR_DUPLICATE,DOC-G4,DOC_G4_original.docx,same report content exported to PDF,SHA-256 differs from DOCX original,90c87c11d8137fe7f08fcd68f91d59b13f96026eef995c3172acd0f09b53bb24
+D404,Documents/DOC_G4_exact2_copy.pdf,Documents,PDF,NEAR_DUPLICATE,DOC-G4,DOC_G4_exact2.pdf,minor timestamp edit in PDF rendition,SHA-256 differs from original,ccbac0c9314481ecf0697d9ceff2cd4e6e489f66a91b01c48efbf7019ba65616
+D405,Documents/DOC_G4_near.txt,Documents,TXT,NEAR_DUPLICATE,DOC-G4,DOC_G4_original.docx,two minor text edits; plain-text rendition,SHA-256 differs from original,e878e6545dd7b247ac7b0ef364e60ce4829cf3dd17a7ebd885cf0bec7961d0c8
+A501,Audio/AUD_G5_original.wav,Audio,WAV,UNIQUE,AUD-G5,,original,independent original,c8ebad7915b425e8bb92e8ab7f5b587f2b54f07acc1dd2361bb704ed7ce69f44
+A502,Audio/AUD_G5_exact.wav,Audio,WAV,EXACT_DUPLICATE,AUD-G5,AUD_G5_original.wav,byte-for-byte copy,SHA-256 identical to original,c8ebad7915b425e8bb92e8ab7f5b587f2b54f07acc1dd2361bb704ed7ce69f44
+A503,Audio/AUD_G5_exact2.wav,Audio,WAV,EXACT_DUPLICATE,AUD-G5,AUD_G5_original.wav,byte-for-byte copy,SHA-256 identical to original,c8ebad7915b425e8bb92e8ab7f5b587f2b54f07acc1dd2361bb704ed7ce69f44
+A504,Audio/AUD_G5_near4.mp3,Audio,MP3,NEAR_DUPLICATE,AUD-G5,AUD_G5_original.wav,re-encoded/compressed audio,SHA-256 differs from original,5f4f98c004eecc0e9f61a9e09921cf8dea754c20d1ecf051f162c89e9d859f64
+A505,Audio/AUD_G5_near5.aac,Audio,AAC,NEAR_DUPLICATE,AUD-G5,AUD_G5_original.wav,re-encoded/compressed audio,SHA-256 differs from original,a5646fddb9f36fd9b8c4d14d35154b4414d3fbb5b9416cc073bf9a52ff9d41e4
+V601,Videos/VID_G6_gate_motion.mp4,Videos,MP4,UNIQUE,CASE-G6,,unique recording in same case bundle,independent original,3243762b1309f96c6a70a4a24f1690aafe76a30da821c85387a158f89cebdb4f
+D601,Documents/DOC_G6_exhibit1.txt,Documents,TXT,UNIQUE,CASE-G6,,unique document in same case bundle,independent original,60800435df681d9dd02a5627af7e9f1a59e2ed508ff135e0ef0bffb5cfe3c8e8
+D602,Documents/DOC_G6_exhibit2.txt,Documents,TXT,UNIQUE,CASE-G6,,unique document in same case bundle,independent original,f24006a583599d851e44bb54138e841dee9935fe2a92a2e727777a0c6649ed64
+D603,Documents/DOC_G6_exhibit3.txt,Documents,TXT,UNIQUE,CASE-G6,,unique document in same case bundle,independent original,d4d5beeeb5487d4db131b3a96af5c084db25909d55981ad75c51dede16f38ac9
+A601,Audio/AUD_G6_ambient.wav,Audio,WAV,UNIQUE,CASE-G6,,unique ambient recording in same case bundle,independent original,e7964494da43956fccea0792ec9d2c5635a1fac7b7ffcb629c5a44bc4aef09a5

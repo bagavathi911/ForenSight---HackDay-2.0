@@ -1,0 +1,13 @@
+metric,expected_count_or_detail
+Total files,30
+Unique original files,10
+Additional exact duplicate copies,8
+Additional near-duplicate copies,12
+Intended similarity groups,6
+Image files,10
+Video files,6
+Document files,8
+Audio files,6
+Exact duplicate pairs,See test_manifest.csv rows classified EXACT_DUPLICATE; each should hash-match its original_filename.
+Near-duplicate pairs,See test_manifest.csv rows classified NEAR_DUPLICATE; each should hash-differ from its original_filename.
+Application outcome,"Expected relationships are ground truth for the synthetic files, not a guarantee of detection by ForenSight AI."
